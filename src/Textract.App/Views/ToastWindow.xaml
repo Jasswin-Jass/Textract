@@ -1,0 +1,52 @@
+<Window x:Class="Textract.App.Views.ToastWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Textract Notification"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        SizeToContent="WidthAndHeight"
+        MouseEnter="OnMouseEnter"
+        MouseLeave="OnMouseLeave">
+    <Border Margin="12"
+            CornerRadius="7"
+            Background="#F2222222"
+            BorderBrush="#3D3D3D"
+            BorderThickness="1"
+            Padding="14,10"
+            MinWidth="240"
+            MaxWidth="390">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="TitleText" Text="Copied"
+                           Foreground="{StaticResource TextPrimaryBrush}"
+                           FontFamily="{StaticResource UiFont}" FontSize="12.5" FontWeight="SemiBold"
+                           VerticalAlignment="Center"/>
+                <Button Grid.Column="1" Content="×" Style="{StaticResource ToolbarButton}"
+                        Padding="6,0" FontSize="14" Click="OnCloseClick" Margin="10,0,0,0"/>
+            </Grid>
+
+            <TextBlock x:Name="DetailText" Grid.Row="1" Margin="0,3,0,0"
+                       Foreground="{StaticResource TextSecondaryBrush}"
+                       FontFamily="{StaticResource MonoFont}" FontSize="11.5"
+                       TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" MaxWidth="350"/>
+
+            <StackPanel x:Name="ActionsPanel" Grid.Row="2" Orientation="Horizontal"
+                        Margin="0,9,0,0" Visibility="Collapsed"/>
+        </Grid>
+    </Border>
+</Window>
