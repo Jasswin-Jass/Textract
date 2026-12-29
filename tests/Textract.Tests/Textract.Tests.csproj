@@ -26,9 +26,14 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Content Include="..\..\src\Textract.App\bin\$(Configuration)\net10.0-windows10.0.19041.0\models\**\*"
-             Link="models\%(RecursiveDir)%(Filename)%(Extension)"
-             CopyToOutputDirectory="PreserveNewest" />
-  </ItemGroup>
+  <!-- Copy PP-OCRv5 models AFTER Textract.App builds so a fresh clone never misses them
+       due to MSBuild evaluating <Content Include> globs before the app output exists. -->
+  <Target Name="CopyModelsFromApp" AfterTargets="Build">
+    <ItemGroup>
+      <_AppOcrModels Include="$(MSBuildThisFileDirectory)..\..\src\Textract.App\bin\$(Configuration)\net10.0-windows10.0.19041.0\models\v5\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_AppOcrModels)"
+          DestinationFolder="$(TargetDir)models\v5\"
+          SkipUnchangedFiles="true" />
+  </Target>
 </Project>

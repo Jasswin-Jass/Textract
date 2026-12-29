@@ -8,8 +8,9 @@ publish/
 [Rr]elease/
 [Dd]ebug/
 
-# Generated model copies inside build outputs (restored automatically from RapidOcrNet NuGet)
-**/models/
+# Note: do NOT add "**/models/" here — Git is case-insensitive on Windows and would
+# accidentally ignore src/Textract.Core/Models/ (AppSettings.cs & OcrModels.cs).
+# ONNX model copies live strictly inside bin/, obj/, and dist/, which are already ignored above.
 
 # Visual Studio / VS Code / Rider
 .vs/

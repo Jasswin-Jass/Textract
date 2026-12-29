@@ -20,14 +20,28 @@ $RepoRoot = Split-Path -Parent $PSScriptRoot
 
 Write-Host "=== Textract Setup ===" -ForegroundColor Cyan
 
-# 1. Check .NET SDK
+# 1. Check .NET 10 SDK
 if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) {
     throw ".NET SDK 10 is required to build from source. Install via: winget install Microsoft.DotNet.SDK.10"
+}
+$sdks = dotnet --list-sdks
+$hasNet10 = $sdks | Where-Object { $_ -match '^10\.' }
+if (-not $hasNet10) {
+    $found = if ($sdks) { ($sdks -join ", ") } else { "none" }
+    throw ".NET 10 SDK is required (installed SDKs: $found). Install via: winget install Microsoft.DotNet.SDK.10"
 }
 $sdkVersion = dotnet --version
 Write-Host ".NET SDK detected: $sdkVersion" -ForegroundColor Green
 
-# 2. Restore & Build
+# 1b. Check Microsoft Visual C++ 2015-2022 Redistributable (required by onnxruntime.dll)
+$vcDll = Join-Path $env:SystemRoot "System32\msvcp140_1.dll"
+$vcRtDll = Join-Path $env:SystemRoot "System32\vcruntime140_1.dll"
+if (-not (Test-Path $vcDll) -or -not (Test-Path $vcRtDll)) {
+    Write-Warning "Microsoft Visual C++ 2015-2022 Redistributable (x64) appears to be missing (needed by PP-OCRv5 / onnxruntime.dll)."
+    Write-Warning "Install it via: winget install Microsoft.VCRedist.2015+.x64"
+}
+
+# 2. Check Windows Desktop runtime / restore & build
 Write-Host "`nBuilding Textract (Release)..." -ForegroundColor Cyan
 dotnet build (Join-Path $RepoRoot "Textract.sln") -c Release --nologo
 if ($LASTEXITCODE -ne 0) { throw "Build failed." }
